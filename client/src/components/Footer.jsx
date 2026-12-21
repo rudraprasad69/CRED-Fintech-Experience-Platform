@@ -41,7 +41,34 @@ export default function Footer() {
             <li key={l}><a href="#" style={{ fontSize: 11, color: '#808080', textDecoration: 'none' }}>{l}</a></li>
           ))}
         </ul>
-        <p style={{ fontSize: 11, color: '#808080' }}>© 2024 Dreamplug Technologies Pvt. Ltd.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+          <p style={{ fontSize: 11, color: '#808080' }}>© 2024 Dreamplug Technologies Pvt. Ltd.</p>
+          <a
+            href="https://www.linkedin.com/in/rudra-prasad-barada/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 10,
+              padding: '7px 18px 7px 14px', borderRadius: 999,
+              background: '#f8fbff', border: '1px solid #d9e2ec',
+              color: '#334155', textDecoration: 'none',
+              boxShadow: '0 2px 10px rgba(0,0,0,0.25)',
+              transition: 'transform 0.2s, border-color 0.2s',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = '#0a66c2'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = '#d9e2ec'; e.currentTarget.style.transform = 'translateY(0)'; }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2, textAlign: 'left' }}>
+              <span style={{ fontSize: 10, fontWeight: 500, color: '#64748b' }}>Designed by</span>
+              <span style={{ fontSize: 11.5, fontWeight: 600, color: '#334155' }}>Rudra Prasad Barada</span>
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
