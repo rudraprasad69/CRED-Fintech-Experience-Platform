@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const CredShield = ({ inverted = false }) => (
-  <svg width="34" height="39" viewBox="0 0 40 46" fill="none">
+  <svg width="34" height="39" viewBox="0 0 40 48" fill="none">
     <path d="M20 0L0 8V24C0 35.05 8.7 45.35 20 48C31.3 45.35 40 35.05 40 24V8L20 0Z"
       fill={inverted ? '#080808' : 'white'} />
     <path d="M20 6L6 12V24C6 31.85 12.35 39.15 20 41.4C27.65 39.15 34 31.85 34 24V12L20 6Z"
@@ -13,22 +13,19 @@ const CredShield = ({ inverted = false }) => (
 
 export default function Navbar({ onSearchOpen }) {
   const [scrolled, setScrolled]   = useState(false);
-  const [lastY,    setLastY]      = useState(0);
+  const lastYRef                  = useRef(0);
   const [menuOpen, setMenuOpen]   = useState(false);
 
   useEffect(() => {
     const handler = () => {
       const y = window.scrollY;
-      setScrolled(prev => {
-        const up = y < lastY;
-        setLastY(y);
-        return up && y > 80;
-      });
-      setLastY(y);
+      const up = y < lastYRef.current;
+      setScrolled(up && y > 80);
+      lastYRef.current = y;
     };
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
-  }, [lastY]);
+  }, []);
 
   const links = [
     { label: 'credit score check', href: '#score' },

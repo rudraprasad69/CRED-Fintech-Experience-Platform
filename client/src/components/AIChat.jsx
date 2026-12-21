@@ -21,6 +21,7 @@ export default function AIChat() {
     try {
       const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) });
       const data = await res.json();
+      if (!res.ok || !data?.reply) throw new Error(data?.error || 'Request failed');
       setTyping(false);
       setMsgs(m => [...m, { role: 'bot', text: data.reply }]);
     } catch {
@@ -60,7 +61,7 @@ export default function AIChat() {
         {/* Header */}
         <div style={{ padding: '18px 22px', background: 'rgba(255,255,255,0.035)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ width: 38, height: 38, borderRadius: '50%', background: 'linear-gradient(145deg,#282828,#111)', border: '1px solid rgba(255,255,255,0.09)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="16" height="19" viewBox="0 0 40 46" fill="none"><path d="M20 0L0 8V24C0 35.05 8.7 45.35 20 48C31.3 45.35 40 35.05 40 24V8L20 0Z" fill="white"/><path d="M20 6L6 12V24C6 31.85 12.35 39.15 20 41.4C27.65 39.15 34 31.85 34 24V12L20 6Z" fill="#111"/></svg>
+            <svg width="16" height="19" viewBox="0 0 40 48" fill="none"><path d="M20 0L0 8V24C0 35.05 8.7 45.35 20 48C31.3 45.35 40 35.05 40 24V8L20 0Z" fill="white"/><path d="M20 6L6 12V24C6 31.85 12.35 39.15 20 41.4C27.65 39.15 34 31.85 34 24V12L20 6Z" fill="#111"/></svg>
           </div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 700 }}>CRED AI</div>

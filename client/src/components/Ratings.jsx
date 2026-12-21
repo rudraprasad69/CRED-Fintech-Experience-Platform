@@ -42,7 +42,7 @@ function RatingCard({ store, score, count, delay }) {
 export default function Ratings() {
   const r1 = useReveal(0); const r2 = useReveal(100); const r3 = useReveal(300);
   return (
-    <section style={{ padding: '140px 80px', borderTop: '1px solid rgba(255,255,255,0.07)', background: '#080808' }}>
+    <section id="ratings" style={{ padding: '140px 80px', borderTop: '1px solid rgba(255,255,255,0.07)', background: '#080808' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 60 }}>
         <div>
           <h2 ref={r2} style={{ fontSize: 'clamp(40px,6vw,76px)', fontWeight: 900, lineHeight: 1.0, letterSpacing: '-0.04em' }}>

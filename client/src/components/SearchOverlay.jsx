@@ -12,6 +12,7 @@ export default function SearchOverlay({ open, onClose }) {
   const [query,   setQuery]   = useState('');
   const [results, setResults] = useState(DEFAULT);
   const inputRef = useRef(null);
+  const reqIdRef = useRef(0);
 
   useEffect(() => {
     if (open) { setQuery(''); setResults(DEFAULT); setTimeout(() => inputRef.current?.focus(), 60); }
@@ -25,12 +26,17 @@ export default function SearchOverlay({ open, onClose }) {
 
   async function handleSearch(val) {
     setQuery(val);
+    const reqId = ++reqIdRef.current;
     if (!val.trim()) { setResults(DEFAULT); return; }
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(val)}`);
+      if (!res.ok) throw new Error('Search failed');
       const data = await res.json();
-      setResults(data.results.length ? data.results : DEFAULT);
-    } catch { setResults(DEFAULT); }
+      if (reqId !== reqIdRef.current) return;
+      setResults(Array.isArray(data?.results) && data.results.length ? data.results : DEFAULT);
+    } catch {
+      if (reqId === reqIdRef.current) setResults(DEFAULT);
+    }
   }
 
   if (!open) return null;

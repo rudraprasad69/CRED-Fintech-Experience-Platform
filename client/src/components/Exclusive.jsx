@@ -4,7 +4,7 @@ export default function Exclusive() {
   const r1 = useReveal(0); const r2 = useReveal(100);
   const r3 = useReveal(200); const r4 = useReveal(300);
   return (
-    <section style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+    <section id="exclusive" style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
       {/* Background */}
       <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse 50% 65% at 50% 100%, rgba(255,210,80,0.10) 0%, transparent 55%), radial-gradient(ellipse 70% 50% at 50% 80%, rgba(180,120,30,0.07) 0%, transparent 60%), linear-gradient(180deg, #080808 0%, #0d0b05 50%, #080808 100%)` }} />
       {/* Door light */}

@@ -23,8 +23,8 @@ function getReply(msg) {
 }
 
 router.post('/chat', (req, res) => {
-  const { message } = req.body;
-  if (!message || typeof message !== 'string') {
+  const { message } = req.body || {};
+  if (!message || typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'message is required' });
   }
   // Simulate slight latency for natural feel
@@ -48,7 +48,7 @@ const searchIndex = [
 ];
 
 router.get('/search', (req, res) => {
-  const q = (req.query.q || '').toLowerCase().trim();
+  const q = typeof req.query.q === 'string' ? req.query.q.toLowerCase().trim() : '';
   if (!q) return res.json({ results: searchIndex.slice(0, 5) });
   const results = searchIndex.filter(item =>
     item.label.toLowerCase().includes(q)

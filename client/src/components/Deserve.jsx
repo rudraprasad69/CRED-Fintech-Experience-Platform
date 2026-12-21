@@ -63,7 +63,7 @@ function PhoneMockup() {
           {/* Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 36 }}>
             {/* Logo */}
-            <svg width="28" height="32" viewBox="0 0 40 46" fill="none">
+            <svg width="28" height="32" viewBox="0 0 40 48" fill="none">
               <path d="M20 0L0 8V24C0 35.05 8.7 45.35 20 48C31.3 45.35 40 35.05 40 24V8L20 0Z" fill="white" />
               <path d="M20 6L6 12V24C6 31.85 12.35 39.15 20 41.4C27.65 39.15 34 31.85 34 24V12L20 6Z" fill="#1c1c1c" />
             </svg>
@@ -191,9 +191,16 @@ export default function Deserve() {
   const r4 = useReveal(300); const rPhone = useReveal(200);
 
   useEffect(() => {
-    fetch('/api/stats').then(r => r.json()).then(d => {
-      setStats({ members: d.members, billsPaid: d.billsPaid, rating: d.rating + '★' });
+    let cancelled = false;
+    fetch('/api/stats').then(r => {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(d => {
+      if (!cancelled && d?.members && d?.billsPaid && d?.rating) {
+        setStats({ members: d.members, billsPaid: d.billsPaid, rating: d.rating + '★' });
+      }
     }).catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   return (

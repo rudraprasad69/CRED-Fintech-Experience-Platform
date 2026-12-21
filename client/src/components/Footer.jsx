@@ -11,7 +11,7 @@ export default function Footer() {
       <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr 1fr', gap: 60, paddingBottom: 60, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
         {/* Brand */}
         <div>
-          <svg width="34" height="39" viewBox="0 0 40 46" fill="none">
+          <svg width="34" height="39" viewBox="0 0 40 48" fill="none">
             <path d="M20 0L0 8V24C0 35.05 8.7 45.35 20 48C31.3 45.35 40 35.05 40 24V8L20 0Z" fill="white"/>
             <path d="M20 6L6 12V24C6 31.85 12.35 39.15 20 41.4C27.65 39.15 34 31.85 34 24V12L20 6Z" fill="#080808"/>
             <path d="M15 21L19 25L26 18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
